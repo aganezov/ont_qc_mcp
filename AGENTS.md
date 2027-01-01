@@ -14,17 +14,21 @@ conventions specific to how we ship and review changes.
 
 ## Contribution workflow
 
-1. **Issue first** for non-trivial work — file a GitHub Issue with the
+1. **Issue first** for non-trivial work. Maintainers plan in Linear (`SAG-N`), which is
+   private. Outside contributors file a GitHub Issue with the
    [bug template](.github/ISSUE_TEMPLATE/bug_report.md). Point at code with **durable
    permalinks** (`…/blob/<sha>/path#Lx-Ly`), never a bare `file:line`.
-2. **Branch** off `main` as `<type>/<issue#>-<slug>`; never commit to `main`.
+2. **Branch** off `main` as `<type>/<issue>-<slug>`, where `<issue>` is `sag-N` or the
+   GitHub issue number; never commit to `main`.
 3. **Tests travel with the change** — new behavior ships with tests; for bug fixes go
    **test-first** (a failing regression test that fails for the *right* reason, then the fix).
 4. **Small [Conventional Commits](https://www.conventionalcommits.org/)** —
    `feat:` · `fix:` · `chore:` · `docs:` · `ci:`.
-5. **PR with `Closes #N`**; update `CHANGELOG.md` for user-visible changes. Keep the diff
-   focused — file adjacent bugs as *new* issues, and don't let an autoformatter pull
-   unrelated code into it.
+5. **PR with `Fixes SAG-N`**, or `Closes #N` when the work started as a GitHub issue.
+   Public text must make sense without access to Linear, so explain the reason in the PR
+   itself. Update `CHANGELOG.md` for user-visible changes. Keep the diff focused — file
+   adjacent bugs as *new* issues, and don't let an autoformatter pull unrelated code
+   into it.
 
 ## Review & merge
 
