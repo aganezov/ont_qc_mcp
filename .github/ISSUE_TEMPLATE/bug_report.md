@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a correctness or security defect
+about: Report a correctness defect. For vulnerabilities, follow SECURITY.md instead.
 ---
 
 <!--
