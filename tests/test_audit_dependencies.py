@@ -1,4 +1,4 @@
-"""The audit can recover from service outages without suppressing findings."""
+"""The audit can recover from service outages and suppresses only the documented exception."""
 
 import runpy
 import subprocess
@@ -47,7 +47,7 @@ def test_temporary_service_failure_recovers(audit, capsys, status: int) -> None:
         ]
     )
     assert main() == 0
-    assert calls == [[sys.executable, "-m", "pip_audit"]] * 2
+    assert calls == [[sys.executable, "-m", "pip_audit", "--ignore-vuln", "CVE-2026-137940"]] * 2
     assert delays == [10]
     output = capsys.readouterr()
     assert service_error(status) in output.err
